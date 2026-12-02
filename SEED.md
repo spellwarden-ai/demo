@@ -340,3 +340,18 @@ The Infra Pack moved to 0.10.0 (nine skills, tag `v0.10.0` on `83e17004b8705f378
 | Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
 | Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills at `v0.10.0` (each passed), 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 4 active memberships, 1 pending invitation, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots |
 | Snapshot | `demo/6dc89b734bdb798bbd33/snapshots/demo-snapshot-6dc89b734bdb798bbd33-20261202T090740Z.json.gz` (2,624 items, 405 objects, 9,970,547 bytes), the current pointer; the local file was shredded |
+
+## Engine 1.29.1, 2 December 2026
+
+The hosted service moved to engine 1.29.1 (rules `2026.12.2`, 68 rules): a finding a marker lowered is stored and judged at the severity it had, a negation lowers only the phrase it governs, and more symbolic links are refused. A local scan by 1.29.1 matched every row of README.md, so no fixture changed; this re-seed brings every scan to engine 1.29.1 and rules `2026.12.2`.
+
+| Field | Value |
+|---|---|
+| Backend | image `f7190f0ad5f7` (engine 1.29.1), dash `374e8c47f490`, deployed 2026-12-02 |
+| Action | `spellwarden-ai/scan` v1.29.1, commit `cf8bbb84154b91ea602a217018621898aa6ba059`; the push of commit `e06988c` ran `spellwarden.yml` and uploaded the repository's scan by scanner 1.29.1 |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 0 deleted, 2,699 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch and request scans by 1.29.1; step 17.1 rescanned every skill and server on `2026.12.2`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 20:50 UTC, then `seed.py --from 24.2 --timeout 3000`; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
+| Check | `seed.py check --readme README.md` passed: 24 demo skills, 9 Infra Pack skills at `v0.10.0`, 5 earlier Infra Pack skills, every scan on rules `2026.12.2` and the repository's scan by 1.29.1 |
+| Snapshot | `demo/6dc89b734bdb798bbd33/snapshots/demo-snapshot-6dc89b734bdb798bbd33-20261202T212330Z.json.gz` (2,780 items, 405 objects, 9,970,547 bytes), the current pointer; the local file was shredded |
