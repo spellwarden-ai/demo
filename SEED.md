@@ -324,3 +324,19 @@ A new tag, `seed-3` (signed, on `d52174e`): the skill `image-thumbnailer` with a
 | Snapshot | `demo/6dc89b734bdb798bbd33/snapshots/demo-snapshot-6dc89b734bdb798bbd33-20261127T211656Z.json.gz` (2,414 items, 396 objects, 8,174,543 bytes), the current pointer; the local file was shredded |
 | Refusal check | an ingest key "Refusal check" made by Demo owner sent one span to `https://otel.spellwarden.ai/v1/traces` and got `403` "This organisation cannot receive telemetry."; the key was revoked |
 | Replay key | rotated after the snapshot (`9e5975568ccf`; `474f565156e4` revoked) |
+
+## Infra Pack 0.10.0 and engine 1.29.0, 2 December 2026
+
+The Infra Pack moved to 0.10.0 (nine skills, tag `v0.10.0` on `83e17004b8705f3780092eaea06f118f75acee3e`), and the demo had last been scanned by engine 1.27.0, so this re-seed also brings every scan to engine 1.29.0 and rules `2026.12.1`. No fixture changed.
+
+| Field | Value |
+|---|---|
+| Backend | image `c9280140fc18` (engine 1.29.0), dash `b7bb6a9fbf59`, deployed 2026-12-02 |
+| Action | `spellwarden-ai/scan` v1.29.0, commit `be8ea8fa7f387644fd06f83356842025d1241352`; a manual run of `spellwarden.yml` on `main` uploaded the repository's scan by scanner 1.29.0 |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 73 items put, 0 deleted, 2,551 unchanged |
+| Infra Pack | `seed.py --from 4.2`: step 4.2 imported the nine skills of the `v0.10.0` marketplace URL (all nine scans passed); stopped at 9.1 as planned. `seed.py --from 21.3`: step 21.3 allowed `git:https://github.com/spellwarden-ai/infra-pack@83e17004b8705f3780092eaea06f118f75acee3e`; stopped at 24.1. The five 0.9.0 skills and the allow entry of the 0.9.0 commit stay (no route deletes a skill) |
+| Rescan | `seed.py --from 16`: step 16 saw the repository's scan by 1.29.0; step 17 rescanned every skill and server on `2026.12.1`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 08:40 UTC, then `seed.py --from 24.2 --timeout 3000`; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills at `v0.10.0` (each passed), 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 4 active memberships, 1 pending invitation, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots |
+| Snapshot | `demo/6dc89b734bdb798bbd33/snapshots/demo-snapshot-6dc89b734bdb798bbd33-20261202T090740Z.json.gz` (2,624 items, 405 objects, 9,970,547 bytes), the current pointer; the local file was shredded |
