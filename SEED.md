@@ -355,3 +355,18 @@ The hosted service moved to engine 1.29.1 (rules `2026.12.2`, 68 rules): a findi
 | Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
 | Check | `seed.py check --readme README.md` passed: 24 demo skills, 9 Infra Pack skills at `v0.10.0`, 5 earlier Infra Pack skills, every scan on rules `2026.12.2` and the repository's scan by 1.29.1 |
 | Snapshot | `demo/6dc89b734bdb798bbd33/snapshots/demo-snapshot-6dc89b734bdb798bbd33-20261202T212330Z.json.gz` (2,780 items, 405 objects, 9,970,547 bytes), the current pointer; the local file was shredded |
+
+## Engine 1.30.0, 3 December 2026
+
+The hosted service moved to engine 1.30.0 (rules `2026.12.3`, 68 rules): a linked folder above an instruction folder is an error, the skill rules read more forms, and organisation skill scans read a link to a folder that the scanner accepts as part of the same skill, with the link and the files behind it in the skill's hashes. A local scan by 1.30.0 matched every row of README.md, so no fixture changed; this re-seed brings every scan to engine 1.30.0 and rules `2026.12.3`.
+
+| Field | Value |
+|---|---|
+| Backend | image `857eff6bd839` (engine 1.30.0), dash `d533ca6ff6d6`, deployed 2026-12-03 |
+| Action | `spellwarden-ai/scan` v1.30.0, commit `84cb6fa38d60896ac0f4310ba4f9317c65aa1c77`; the push of commit `72d0765` ran `spellwarden.yml` and uploaded the repository's scan by scanner 1.30.0 |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 0 deleted, 2,844 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch and request scans by 1.30.0; step 17.1 rescanned every skill and server on `2026.12.3`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 12:34 UTC, then `seed.py --from 24.2 --timeout 3000`; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
+| Check | `seed.py check --readme README.md` passed: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261203T124047Z.json.gz` (2,932 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
