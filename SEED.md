@@ -370,3 +370,18 @@ The hosted service moved to engine 1.30.0 (rules `2026.12.3`, 68 rules): a linke
 | Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
 | Check | `seed.py check --readme README.md` passed: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills |
 | Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261203T124047Z.json.gz` (2,932 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
+
+## Engine 1.31.0, 4 December 2026
+
+The hosted service moved to engine 1.31.0 (rules `2026.12.5`, 70 rules), which carries 1.30.1 (the hosted service never ran 1.30.1, so this re-seed covers both). 1.30.1 reads forms five rules missed; 1.31.0 adds the two SW-DEP rules (known vulnerabilities and malicious packages), which report only with `--osv` or `--osv-db` and which connected mode leaves out of the upload, and reads the MCP servers that LangChain, LangGraph and OpenAI Agents SDK code declares, of which this repository has none. Local scans by 1.30.1 and 1.31.0 matched every row of README.md, so no fixture changed; this re-seed brings every scan to engine 1.31.0 and rules `2026.12.5`. No step was added for the 1.31.0 features: the hosted product shows no SW-DEP finding (its lookup is not built), and the agentgateway export is offered by the API but not yet by the dash's export dialog.
+
+| Field | Value |
+|---|---|
+| Backend | image `e8ed17c1e20c` (engine 1.31.0), dash `1a5d298bd2ff`, deployed 2026-12-04 |
+| Action | `spellwarden-ai/scan` v1.31.0, commit `c5b1ab6d2e977e23f3990e8809131a74e20f15ab`; the push of commit `b4b0648` ran `spellwarden.yml` and uploaded the repository's scan by scanner 1.31.0 (passed, no errors or notices); `check.yml` passed |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 96 items put, 0 deleted, 2,991 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch scan by 1.31.0 and 3 request scans, none running; step 17.1 rescanned every skill and server (39 skills, 13 servers) on `2026.12.5`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 20:25 UTC (105 records, 15 sessions), then `seed.py --from 24.2 --timeout 3000`: 8 of 8 sessions eligible; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.5` and the repository's scan by 1.31.0 |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261204T205902Z.json.gz` (3,087 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
