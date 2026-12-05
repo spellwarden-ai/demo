@@ -385,3 +385,18 @@ The hosted service moved to engine 1.31.0 (rules `2026.12.5`, 70 rules), which c
 | Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
 | Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.5` and the repository's scan by 1.31.0 |
 | Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261204T205902Z.json.gz` (3,087 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
+
+## Engine 1.31.1, 5 December 2026
+
+The hosted service moved to engine 1.31.1 (rules `2026.12.5`, 70 rules, both unchanged). 1.31.1 changes only the dependency lookup of `--osv` and `--osv-db`: the manifests and lock files of ecosystems the lookup does not read now give `osv_not_looked_up` notices and make the lookup incomplete. Connected mode does not run the lookup, and this repository holds no such manifest. A local scan by 1.31.1 matched every row of README.md, so no fixture changed. Because the rules version did not change, step 17.1 found every skill and server scan already on `2026.12.5` and sent no rescan: those scans stay the ones engine 1.31.0 made on the same rules, and the repository's scan is by 1.31.1. No step was added for 1.31.1: the hosted product does not run the dependency lookup.
+
+| Field | Value |
+|---|---|
+| Backend | image `261323b3db48` (engine 1.31.1), dash `09cc161592a8`, deployed 2026-12-05 |
+| Action | `spellwarden-ai/scan` v1.31.1, commit `a74179efde61cedaad60e56784eefba810c398e4`; the push of commit `cd1094b` ran `spellwarden.yml` and uploaded the repository's scan by scanner 1.31.1 (passed, no errors; only the description lint notice); `check.yml` passed |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 98 items put, 0 deleted, 2,990 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch scan by 1.31.1 and 3 request scans, none running; step 17.1 sent no rescan (every latest scan already on `2026.12.5`); the other steps to 23 were already done and skipped |
+| Replay | the scheduled replay ran at 02:45 UTC; then `demo replay --dry-run` and `demo replay` at 03:02 UTC (105 records, 15 sessions, the same slot), then `seed.py --from 24.2 --timeout 3000`: 11 of 8 sessions eligible; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.5` and the repository's scan by 1.31.1 |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261205T030702Z.json.gz` (3,088 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
