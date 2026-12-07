@@ -400,3 +400,18 @@ The hosted service moved to engine 1.31.1 (rules `2026.12.5`, 70 rules, both unc
 | Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
 | Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.5` and the repository's scan by 1.31.1 |
 | Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261205T030702Z.json.gz` (3,088 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
+
+## Engine 1.32.0, 7 December 2026
+
+The hosted service moved to engine 1.32.0 (rules `2026.12.6`, 70 rules; no rule, rule id, title or default severity changed). 1.32.0 ships a list of reviewed lines (list 1, two entries of SW-SKL-001 for exact lines of two default skills that Claude syncs to every account), and a finding of a listed line is accepted by default. No fixture here holds a listed line, so the demo gets no reviewed-line fixture: a local scan by 1.32.0 matched every row of README.md and marked no finding reviewed, and no fixture changed. Because the rules version moved, step 17.1 rescanned every skill and server on `2026.12.6`.
+
+| Field | Value |
+|---|---|
+| Backend | image `882aa48ac71f` (engine 1.32.0), dash `6aa4a0618474`, deployed 2026-12-07 |
+| Action | `spellwarden-ai/scan` v1.32.0, commit `df9afa82345e4a56eaf2702841d760e1089d8f4d`; the push of commit `a6b1f6b` ran `spellwarden.yml` (run 47938524855), which uploaded the repository's scan by scanner 1.32.0 in connected mode; `check.yml` passed (run 47938524926) |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 109 items put, 0 deleted, 3,136 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch scan by 1.32.0 and 3 request scans, none running; step 17.1 rescanned every skill and server (39 skills, 13 servers) on `2026.12.6`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 22:54 UTC (105 records, 15 sessions), then `seed.py --from 24.2 --timeout 3000`: 10 of 8 sessions eligible; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.6` and the repository's scan by 1.32.0 |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261207T232756Z.json.gz` (3,245 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
