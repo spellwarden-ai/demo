@@ -430,3 +430,5 @@ The hosted service moved to engine 1.33.0 (rules `2026.12.7`, 72 rules). 1.33.0 
 | Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
 | Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.7` and the repository's scan by 1.33.0 |
 | Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261212T033503Z.json.gz` (3,402 items, 407 objects, 9,978,177 bytes), uploaded as the current pointer; the local file was shredded |
+
+Engine 1.34.0 (15 December 2026): pin moved without re-seeding; a 1.34.0 scan matched the README's record.
