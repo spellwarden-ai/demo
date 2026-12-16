@@ -432,3 +432,5 @@ The hosted service moved to engine 1.33.0 (rules `2026.12.7`, 72 rules). 1.33.0 
 | Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261212T033503Z.json.gz` (3,402 items, 407 objects, 9,978,177 bytes), uploaded as the current pointer; the local file was shredded |
 
 Engine 1.34.0 (15 December 2026): pin moved without re-seeding; a 1.34.0 scan matched the README's record.
+
+Engine 1.35.0 (16 December 2026): pin moved without re-seeding. A local scan by 1.35.0 matched the README's record (the 24 fixtures give the same 20 findings as under 1.34.0, same rule, severity, path, line and fingerprint); 1.35.0 adds no rule and only widens what SW-SKL-039 reads, which no fixture here holds. The hosted service runs 1.35.0 since 16 December 2026.
