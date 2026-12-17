@@ -449,3 +449,5 @@ The hosted service turned on its known-vulnerability lookup (hosted OSV Deploy 2
 | Preview | steps 27.1 to 27.7 were already done. Step 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists). Step 27.9 `demo sample-rows --yes` wrote nothing (its rows were there). Steps 27.10 to 27.12 were already done |
 | Check | `seed.py check --readme README.md` passed before and after the reset: 25 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, and the repository's scan by 1.35.0 carrying SW-DEP-001 as recorded |
 | Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261216T151031Z.json.gz` (3,578 items, 407 objects, 10,064,481 bytes), uploaded as the current pointer; the local file was shredded |
+
+Engine 1.36.0 (17 December 2026): pin moved without re-seeding. A local scan by 1.36.0 matched the README's record; 1.36.0 changes no rule. The hosted service runs 1.36.0 since 17 December 2026.
