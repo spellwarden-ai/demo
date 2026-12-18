@@ -453,3 +453,5 @@ The hosted service turned on its known-vulnerability lookup (hosted OSV Deploy 2
 Engine 1.36.0 (17 December 2026): pin moved without re-seeding. A local scan by 1.36.0 matched the README's record; 1.36.0 changes no rule. The hosted service runs 1.36.0 since 17 December 2026.
 
 Engine 1.37.0 (18 December 2026): pin moved without re-seeding. A local scan by 1.37.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.37.0 adds SW-ADV-001, which reports only content a published Spellwarden advisory lists (none is published), and the hook rules now read a hook's arguments; no fixture here gives a different finding. The hosted service runs 1.37.0 since 18 December 2026.
+
+Engine 1.38.0 (18 December 2026): pin moved without re-seeding. A local scan by 1.38.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.38.0 shows a Markdown prose line that only names the agent's fetch tool at low, lowered from medium, and no longer reports `npm install && npm test` as an unpinned install; this repository's SW-SKL-009 and SW-SKL-019 findings stay at medium. The hosted service runs 1.38.0 since 18 December 2026.
