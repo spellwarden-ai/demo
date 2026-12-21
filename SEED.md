@@ -463,3 +463,5 @@ Engine 1.40.0 (20 December 2026): pin moved without re-seeding. A local scan by 
 Engine 1.41.0 (21 December 2026): pin moved without re-seeding. A local scan by 1.41.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.41.0 adds two policy export targets and has SW-SKL-009 read more plain npm spellings, of which this repository has none; this repository's SW-SKL-009 findings stay at medium. The hosted service runs 1.41.0 since 21 December 2026.
 
 Engine 1.42.0 (21 December 2026): pin moved without re-seeding. A local scan by 1.42.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.42.0 adds a dashboard paragraph to the HTML report and changes no rule, so no finding of this repository moved.
+
+Engine 1.43.0 (21 December 2026): pin moved without re-seeding. A local scan by 1.43.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.43.0 adds signed attestations (`scan --format attestation`, `spellwarden verify`, `hash --write`) and changes no rule, so no finding of this repository moved.
