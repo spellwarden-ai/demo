@@ -467,3 +467,5 @@ Engine 1.42.0 (21 December 2026): pin moved without re-seeding. A local scan by 
 Engine 1.43.0 (21 December 2026): pin moved without re-seeding. A local scan by 1.43.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.43.0 adds signed attestations (`scan --format attestation`, `spellwarden verify`, `hash --write`) and changes no rule, so no finding of this repository moved.
 
 Engine 1.43.1 (21 December 2026): pin moved without re-seeding. A local scan by 1.43.1 matched the README's record (`tools/check_repo.py --report`: no problems). 1.43.1 changes only how `spellwarden verify` and `spellwarden hash` treat a directory link a skill digest covers, and no rule, so no finding of this repository moved.
+
+Engine 1.44.0 (22 December 2026): pin moved without re-seeding. A local scan by 1.44.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.44.0 trusts the two keys Spellwarden signs its hosted attestations with and changes no rule, so no finding of this repository moved. The hosted service runs 1.44.0 since 22 December 2026.
