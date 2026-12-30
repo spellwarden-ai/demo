@@ -479,3 +479,19 @@ Engine 1.47.0 (25 December 2026): pin moved without re-seeding. A local scan by 
 Engine 1.48.0 (25 December 2026): pin moved without re-seeding. A local scan by 1.48.0 gave the same 55 findings as 1.47.0 and matched the README's record (`tools/check_repo.py --report`: no problems). 1.48.0 adds no rule. The hosted service runs 1.48.0 since 25 December 2026.
 
 Engine 1.49.0 (26 December 2026): pin moved without re-seeding. A local scan by 1.49.0 gave the same findings as 1.48.0 and matched the README's record (`tools/check_repo.py --report`: no problems). 1.49.0 adds no rule; SW-SKL-004 follows an encoded payload over several lines, and SW-SKL-001 reports an order to run a command on installation. No fixture here has either. The hosted service runs 1.49.0 since 26 December 2026.
+
+## Engine 2.0.0, 30 December 2026
+
+Scanner 2.0.0 gives one finding this repository did not have: SW-SKL-006 at low on `terraform-plan-checklist`, whose step runs a destructive command only after a confirmation. The skill still passes. README.md records it, and the demo was seeded again because of it. The other rows matched a local scan by 2.0.0 (`tools/check_repo.py --report`: no problems).
+
+| Field | Value |
+|---|---|
+| Backend | image `37e62cc44fa2` (engine 2.0.0), dash `320d72529cef`, deployed 2026-12-30 |
+| Action | `spellwarden-ai/scan` v2.0.0, commit `f2d286f6baa9e270e004b3849b5c81c3aed3f20e`. The push of commit `7aef09e` ran `spellwarden.yml` (run 52684398381) and `check.yml` (run 52684398361); both passed. The request branch `demo/payments-retry-skill` was merged with `main` (`91cf766`), so that its scan runs with 2.0.0 too |
+| Reset | the schedule was turned off for the re-seeding and on again afterwards; `demo reset --dry-run` and one `demo reset`: 155 items put, 7 deleted (the rows of the check below), 3,722 unchanged; `seed.py check --readme README.md` passed before and after |
+| Rescan | `seed.py --from 12.6`. Step 16.1 saw 4 request scans, none running. Step 17.1 rescanned every skill and server on `2026.12.28` |
+| Agent cards | the branch `agent-card-change` changes the card of Support Triage after it was registered; DEMO holds the change for approval and mailed its owner and its security manager at 05:21 UTC. The branch stays |
+| Replay | `demo replay` at 05:23 UTC, then `seed.py --from 24.2 --timeout 3000`. After the reset the replay key was rotated (`demo replay-key rotate`) and `demo replay` with the new key sent 114 records of 23 sessions. No eval run was started |
+| Preview | step 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists). Step 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
+| Check of the agents gate | between the snapshot and the reset, a branch listed two agents under `a2a.agents` with the gate on: the Action v2.0.0 reported SW-REG-004 for the unregistered one only and ended with exit 1 (run 52690793938). The branch was deleted and the gate switched off |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261230T055717Z.json.gz` (3,877 items, 418 objects, 10,080,749 bytes), uploaded as the current pointer; the local file was shredded |
