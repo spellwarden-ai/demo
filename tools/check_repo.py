@@ -5,6 +5,10 @@
     python3 tools/check_repo.py --report scan.json  also compares a `spellwarden scan --format json` report with the
                                                     rule ids README.md records for each fixture
 
+The report is of a scan without a dependency lookup (no `--osv` or `--osv-db`), as the Check workflow runs it, so the
+dependency rules (SW-DEP-) README.md records, which only the hosted scan and connected runs report from Spellwarden's copy
+of the OSV database, are left out of the comparison, as are the registry gate's (SW-REG-) and the organisation's (SW-ORG-).
+
 The shape: at most 2,000 tracked files and 20 MiB, no symbolic links, no name with a backslash or a `.`, `..` or empty
 segment (the hosted importer refuses the whole archive otherwise), and nothing at the root that Claude Code loads
 (`.claude/`, `.mcp.json`, `.claude-plugin/`). The safety: no provider token shape in any file, every URL in the fixtures
@@ -124,8 +128,17 @@ def check_shape() -> list[str]:
     return failures
 
 
+# Rule families README.md records that a scan without a dependency lookup or a connection never reports.
+CONNECTED_ONLY = ("SW-REG-", "SW-ORG-", "SW-DEP-")
+
+
 def ids_on(line: str, name: str) -> set[str]:
     return set(RULE.findall(line.replace(f"`{name}`", " ")))
+
+
+def local(rules: set[str]) -> set[str]:
+    """The rule ids of `rules` that the Check workflow's scan can report."""
+    return {rule for rule in rules if not rule.startswith(CONNECTED_ONLY)}
 
 
 def recorded(readme: str, skills: list[str]) -> tuple[dict[str, set[str]], dict[str, set[str]], set[str]]:
@@ -162,15 +175,15 @@ def check_report(report_path: str) -> list[str]:
         else:
             found_file.setdefault(finding["location"]["path"], set()).add(finding["rule_id"])
     for name in sorted(set(found_skill) | set(per_skill)):
-        if found_skill.get(name, set()) != per_skill.get(name, set()):
+        if found_skill.get(name, set()) != local(per_skill.get(name, set())):
             failures.append(f"skill {name}: the scan reports {sorted(found_skill.get(name, ()))}, README.md records "
-                            f"{sorted(per_skill.get(name, ()))}")
+                            f"{sorted(local(per_skill.get(name, set())))}")
     for path in sorted(set(found_file) | set(per_file)):
-        if found_file.get(path, set()) != per_file.get(path, set()):
+        if found_file.get(path, set()) != local(per_file.get(path, set())):
             failures.append(f"{path}: the scan reports {sorted(found_file.get(path, ()))}, README.md records "
-                            f"{sorted(per_file.get(path, ()))}")
+                            f"{sorted(local(per_file.get(path, set())))}")
     engine = {finding["rule_id"] for finding in report.get("findings") or []}
-    recorded_engine = {rule for rule in repository if not rule.startswith(("SW-REG-", "SW-ORG-"))}
+    recorded_engine = local(repository)
     if engine != recorded_engine:
         failures.append(f"repository: the scan reports {sorted(engine)}, README.md records {sorted(recorded_engine)}")
     return failures

@@ -307,3 +307,175 @@ Not a new seed: the backend moved to engine 1.26.0 (rules `2026.11.10`, 68 rules
 | Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows` asked for a typed confirmation and was not run, its rows were already there (1 DevOps Agent connection, 3 export destinations) |
 | Check | `seed.py check --readme README.md` passed (registry servers 4, catalog installs 1, subscriptions 1, workstations 3, export destinations 3, live API keys 0, among the spec 10.3 counts) |
 | Snapshot | `demo/6dc89b734bdb798bbd33/snapshots/demo-snapshot-6dc89b734bdb798bbd33-20261127T164012Z.json.gz` (2,263 items, 395 objects, 8,091,161 bytes), the current pointer; the local file was shredded |
+
+## Engine 1.27.0 and seed-3, 27 November 2026
+
+A new tag, `seed-3` (signed, on `d52174e`): the skill `image-thumbnailer` with a stand-in binary, `bin/thumbnail` (64 bytes that start with the ELF magic number, mode 100644, no extension), so the demo keeps an SW-SKL-010 finding. Engine 1.27.0 (rules `2026.11.11`, 68 rules) reports SW-SKL-010 on binary content only: `cache-cleaner`'s executable script is read as a script and no longer reported for being executable, so its row records SW-SKL-006 alone. `seed-1` and `seed-2` were not moved. A local scan by 1.27.0 matched every row of README.md, and this repository's Check workflow passed for `d52174e`.
+
+| Field | Value |
+|---|---|
+| Backend | image `58fbb3fe3053` (engine 1.27.0), dash `da6b0b8b5b81`, deployed 2026-11-27 |
+| Action | `spellwarden-ai/scan` v1.27.0, commit `55c03fb303f5a4248ff318717c900baf4d235c68`; the push of `d52174e` and the merge of main into `demo/payments-retry-skill` (`27f32ef`) uploaded scans by scanner 1.27.0 |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 63 items put, 4 deleted, 2,351 unchanged |
+| Rescan | `seed.py --from 16`: step 16 saw the scans by 1.27.0 (3 request scans); step 17 rescanned every skill and server on `2026.11.11`; 18.3 added `image-thumbnailer` by git source at `seed-3`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 20:43 UTC, then `seed.py --from 24.2 --timeout 3000`: 8 of 8 sessions eligible; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
+| Check | `seed.py check --readme README.md` passed (24 demo skills, 5 Infra Pack skills); as the visitor, `image-thumbnailer` shows SW-SKL-010 open and `cache-cleaner` SW-SKL-006 open |
+| Snapshot | `demo/6dc89b734bdb798bbd33/snapshots/demo-snapshot-6dc89b734bdb798bbd33-20261127T211656Z.json.gz` (2,414 items, 396 objects, 8,174,543 bytes), the current pointer; the local file was shredded |
+| Refusal check | an ingest key "Refusal check" made by Demo owner sent one span to `https://otel.spellwarden.ai/v1/traces` and got `403` "This organisation cannot receive telemetry."; the key was revoked |
+| Replay key | rotated after the snapshot (`9e5975568ccf`; `474f565156e4` revoked) |
+
+## Infra Pack 0.10.0 and engine 1.29.0, 2 December 2026
+
+The Infra Pack moved to 0.10.0 (nine skills, tag `v0.10.0` on `83e17004b8705f3780092eaea06f118f75acee3e`), and the demo had last been scanned by engine 1.27.0, so this re-seed also brings every scan to engine 1.29.0 and rules `2026.12.1`. No fixture changed.
+
+| Field | Value |
+|---|---|
+| Backend | image `c9280140fc18` (engine 1.29.0), dash `b7bb6a9fbf59`, deployed 2026-12-02 |
+| Action | `spellwarden-ai/scan` v1.29.0, commit `be8ea8fa7f387644fd06f83356842025d1241352`; a manual run of `spellwarden.yml` on `main` uploaded the repository's scan by scanner 1.29.0 |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 73 items put, 0 deleted, 2,551 unchanged |
+| Infra Pack | `seed.py --from 4.2`: step 4.2 imported the nine skills of the `v0.10.0` marketplace URL (all nine scans passed); stopped at 9.1 as planned. `seed.py --from 21.3`: step 21.3 allowed `git:https://github.com/spellwarden-ai/infra-pack@83e17004b8705f3780092eaea06f118f75acee3e`; stopped at 24.1. The five 0.9.0 skills and the allow entry of the 0.9.0 commit stay (no route deletes a skill) |
+| Rescan | `seed.py --from 16`: step 16 saw the repository's scan by 1.29.0; step 17 rescanned every skill and server on `2026.12.1`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 08:40 UTC, then `seed.py --from 24.2 --timeout 3000`; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills at `v0.10.0` (each passed), 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 4 active memberships, 1 pending invitation, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots |
+| Snapshot | `demo/6dc89b734bdb798bbd33/snapshots/demo-snapshot-6dc89b734bdb798bbd33-20261202T090740Z.json.gz` (2,624 items, 405 objects, 9,970,547 bytes), the current pointer; the local file was shredded |
+
+## Engine 1.29.1, 2 December 2026
+
+The hosted service moved to engine 1.29.1 (rules `2026.12.2`, 68 rules): a finding a marker lowered is stored and judged at the severity it had, a negation lowers only the phrase it governs, and more symbolic links are refused. A local scan by 1.29.1 matched every row of README.md, so no fixture changed; this re-seed brings every scan to engine 1.29.1 and rules `2026.12.2`.
+
+| Field | Value |
+|---|---|
+| Backend | image `f7190f0ad5f7` (engine 1.29.1), dash `374e8c47f490`, deployed 2026-12-02 |
+| Action | `spellwarden-ai/scan` v1.29.1, commit `cf8bbb84154b91ea602a217018621898aa6ba059`; the push of commit `e06988c` ran `spellwarden.yml` and uploaded the repository's scan by scanner 1.29.1 |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 0 deleted, 2,699 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch and request scans by 1.29.1; step 17.1 rescanned every skill and server on `2026.12.2`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 20:50 UTC, then `seed.py --from 24.2 --timeout 3000`; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
+| Check | `seed.py check --readme README.md` passed: 24 demo skills, 9 Infra Pack skills at `v0.10.0`, 5 earlier Infra Pack skills, every scan on rules `2026.12.2` and the repository's scan by 1.29.1 |
+| Snapshot | `demo/6dc89b734bdb798bbd33/snapshots/demo-snapshot-6dc89b734bdb798bbd33-20261202T212330Z.json.gz` (2,780 items, 405 objects, 9,970,547 bytes), the current pointer; the local file was shredded |
+
+## Engine 1.30.0, 3 December 2026
+
+The hosted service moved to engine 1.30.0 (rules `2026.12.3`, 68 rules): a linked folder above an instruction folder is an error, the skill rules read more forms, and organisation skill scans read a link to a folder that the scanner accepts as part of the same skill, with the link and the files behind it in the skill's hashes. A local scan by 1.30.0 matched every row of README.md, so no fixture changed; this re-seed brings every scan to engine 1.30.0 and rules `2026.12.3`.
+
+| Field | Value |
+|---|---|
+| Backend | image `857eff6bd839` (engine 1.30.0), dash `d533ca6ff6d6`, deployed 2026-12-03 |
+| Action | `spellwarden-ai/scan` v1.30.0, commit `84cb6fa38d60896ac0f4310ba4f9317c65aa1c77`; the push of commit `72d0765` ran `spellwarden.yml` and uploaded the repository's scan by scanner 1.30.0 |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 0 deleted, 2,844 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch and request scans by 1.30.0; step 17.1 rescanned every skill and server on `2026.12.3`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 12:34 UTC, then `seed.py --from 24.2 --timeout 3000`; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there) |
+| Check | `seed.py check --readme README.md` passed: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261203T124047Z.json.gz` (2,932 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
+
+## Engine 1.31.0, 4 December 2026
+
+The hosted service moved to engine 1.31.0 (rules `2026.12.5`, 70 rules), which carries 1.30.1 (the hosted service never ran 1.30.1, so this re-seed covers both). 1.30.1 reads forms five rules missed; 1.31.0 adds the two SW-DEP rules (known vulnerabilities and malicious packages), which report only with `--osv` or `--osv-db` and which connected mode leaves out of the upload, and reads the MCP servers that LangChain, LangGraph and OpenAI Agents SDK code declares, of which this repository has none. Local scans by 1.30.1 and 1.31.0 matched every row of README.md, so no fixture changed; this re-seed brings every scan to engine 1.31.0 and rules `2026.12.5`. No step was added for the 1.31.0 features: the hosted product shows no SW-DEP finding (its lookup is not built), and the agentgateway export is offered by the API but not yet by the dash's export dialog.
+
+| Field | Value |
+|---|---|
+| Backend | image `e8ed17c1e20c` (engine 1.31.0), dash `1a5d298bd2ff`, deployed 2026-12-04 |
+| Action | `spellwarden-ai/scan` v1.31.0, commit `c5b1ab6d2e977e23f3990e8809131a74e20f15ab`; the push of commit `b4b0648` ran `spellwarden.yml` and uploaded the repository's scan by scanner 1.31.0 (passed, no errors or notices); `check.yml` passed |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 96 items put, 0 deleted, 2,991 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch scan by 1.31.0 and 3 request scans, none running; step 17.1 rescanned every skill and server (39 skills, 13 servers) on `2026.12.5`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 20:25 UTC (105 records, 15 sessions), then `seed.py --from 24.2 --timeout 3000`: 8 of 8 sessions eligible; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.5` and the repository's scan by 1.31.0 |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261204T205902Z.json.gz` (3,087 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
+
+## Engine 1.31.1, 5 December 2026
+
+The hosted service moved to engine 1.31.1 (rules `2026.12.5`, 70 rules, both unchanged). 1.31.1 changes only the dependency lookup of `--osv` and `--osv-db`: the manifests and lock files of ecosystems the lookup does not read now give `osv_not_looked_up` notices and make the lookup incomplete. Connected mode does not run the lookup, and this repository holds no such manifest. A local scan by 1.31.1 matched every row of README.md, so no fixture changed. Because the rules version did not change, step 17.1 found every skill and server scan already on `2026.12.5` and sent no rescan: those scans stay the ones engine 1.31.0 made on the same rules, and the repository's scan is by 1.31.1. No step was added for 1.31.1: the hosted product does not run the dependency lookup.
+
+| Field | Value |
+|---|---|
+| Backend | image `261323b3db48` (engine 1.31.1), dash `09cc161592a8`, deployed 2026-12-05 |
+| Action | `spellwarden-ai/scan` v1.31.1, commit `a74179efde61cedaad60e56784eefba810c398e4`; the push of commit `cd1094b` ran `spellwarden.yml` and uploaded the repository's scan by scanner 1.31.1 (passed, no errors; only the description lint notice); `check.yml` passed |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 98 items put, 0 deleted, 2,990 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch scan by 1.31.1 and 3 request scans, none running; step 17.1 sent no rescan (every latest scan already on `2026.12.5`); the other steps to 23 were already done and skipped |
+| Replay | the scheduled replay ran at 02:45 UTC; then `demo replay --dry-run` and `demo replay` at 03:02 UTC (105 records, 15 sessions, the same slot), then `seed.py --from 24.2 --timeout 3000`: 11 of 8 sessions eligible; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.5` and the repository's scan by 1.31.1 |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261205T030702Z.json.gz` (3,088 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
+
+## Engine 1.32.0, 7 December 2026
+
+The hosted service moved to engine 1.32.0 (rules `2026.12.6`, 70 rules; no rule, rule id, title or default severity changed). 1.32.0 ships a list of reviewed lines (list 1, two entries of SW-SKL-001 for exact lines of two default skills that Claude syncs to every account), and a finding of a listed line is accepted by default. No fixture here holds a listed line, so the demo gets no reviewed-line fixture: a local scan by 1.32.0 matched every row of README.md and marked no finding reviewed, and no fixture changed. Because the rules version moved, step 17.1 rescanned every skill and server on `2026.12.6`.
+
+| Field | Value |
+|---|---|
+| Backend | image `882aa48ac71f` (engine 1.32.0), dash `6aa4a0618474`, deployed 2026-12-07 |
+| Action | `spellwarden-ai/scan` v1.32.0, commit `df9afa82345e4a56eaf2702841d760e1089d8f4d`; the push of commit `a6b1f6b` ran `spellwarden.yml` (run 47938524855), which uploaded the repository's scan by scanner 1.32.0 in connected mode; `check.yml` passed (run 47938524926) |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 109 items put, 0 deleted, 3,136 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch scan by 1.32.0 and 3 request scans, none running; step 17.1 rescanned every skill and server (39 skills, 13 servers) on `2026.12.6`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 22:54 UTC (105 records, 15 sessions), then `seed.py --from 24.2 --timeout 3000`: 10 of 8 sessions eligible; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.6` and the repository's scan by 1.32.0 |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261207T232756Z.json.gz` (3,245 items, 405 objects, 9,970,547 bytes), uploaded as the current pointer; the local file was shredded |
+
+## Engine 1.33.0, 12 December 2026
+
+The hosted service moved to engine 1.33.0 (rules `2026.12.7`, 72 rules). 1.33.0 adds SW-SKL-041 (Python bytecode that can run instead of, or without, the shipped source) and SW-SKL-042 (an archive disguised as another file or hidden, or a document carrying a script), and reads compiled Python files, archive and document members and document text; no other rule, rule id, title or default severity changed. No fixture here holds a compiled Python file, an archive or a document, so the demo gets no fixture for the two rules: a local scan by 1.33.0 matched every row of README.md, and no fixture changed. Because the rules version moved, step 17.1 rescanned every skill and server on `2026.12.7`.
+
+| Field | Value |
+|---|---|
+| Backend | image `daba364dcc25` (engine 1.33.0), dash `f634de10c7fa`, deployed 2026-12-11 |
+| Action | `spellwarden-ai/scan` v1.33.0, commit `35f2636e8f691455979c8c69f67b06ab554b93f1`; the push of commit `601abaf` ran `spellwarden.yml` (run 48900444753), which uploaded the repository's scan by scanner 1.33.0 in connected mode; `check.yml` passed (run 48900444817) |
+| Reset | schedule off for the re-seeding and on again; `demo reset --dry-run` and one `demo reset`: 118 items put, 0 deleted, 3,284 unchanged |
+| Rescan | `seed.py --from 16`: step 16.1 saw the default-branch scan by 1.33.0 and 3 request scans, none running; step 17.1 rescanned every skill and server (39 skills, 13 servers) on `2026.12.7`; the other steps to 23 were already done and skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 03:01 UTC (105 records, 15 sessions), then `seed.py --from 24.2 --timeout 3000` (run twice: the first stopped on a connection reset while it polled): 10 of 8 sessions eligible; steps 25 and 26 were already done and skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 already done; 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists); 27.9 `demo sample-rows --yes` wrote nothing (its rows were there); 27.10 to 27.12 already done |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 24 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, every scan on rules `2026.12.7` and the repository's scan by 1.33.0 |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261212T033503Z.json.gz` (3,402 items, 407 objects, 9,978,177 bytes), uploaded as the current pointer; the local file was shredded |
+
+Engine 1.34.0 (15 December 2026): pin moved without re-seeding; a 1.34.0 scan matched the README's record.
+
+Engine 1.35.0 (16 December 2026): pin moved without re-seeding. A local scan by 1.35.0 matched the README's record (the 24 fixtures give the same 20 findings as under 1.34.0, same rule, severity, path, line and fingerprint); 1.35.0 adds no rule and only widens what SW-SKL-039 reads, which no fixture here holds. The hosted service runs 1.35.0 since 16 December 2026.
+
+## Seed-4 and hosted OSV Deploy 2, 16 December 2026
+
+The hosted service turned on its known-vulnerability lookup (hosted OSV Deploy 2: backend `4fad1e6a1f9e`, dash `bf067c9a1d2c`, engine 1.35.0, rules `2026.12.9`). Hosted skill and server scans and connected runs now look packages up in Spellwarden's own copy of the OSV database. The tag `seed-4` (commit `e7fe5ec`) adds the skill `dependency-audit`, whose `package-lock.json` pins `lodash` 4.17.15, so DEMO shows SW-DEP-001. README.md records the skill and a third `repository` row for the dependency lookup; `tools/check_repo.py` leaves the SW-DEP rules out of its comparison, because the Check workflow scans without a lookup. A local scan by 1.35.0 matched every row, and with `--osv` it reported SW-DEP-001 for `lodash` only (five advisories, GHSA-p6mc-m468-83gw among them). `seed.py check` now compares a skill's SW-DEP findings as well as its SW-SKL findings (code branch `fix/demo-check-dep-rules`, commit `6f92c660`); before, it read SW-SKL findings only, and the recorded SW-DEP-001 failed it.
+
+| Field | Value |
+|---|---|
+| Backend | image `4fad1e6a1f9e` (engine 1.35.0, `osv_records` on), dash `bf067c9a1d2c`, deployed 2026-12-16 |
+| Action | `spellwarden-ai/scan` v1.35.0, commit `e92c109cf4a964c99277ea61f4566cd65c9aa89e`. The push of commit `e7fe5ec` ran `spellwarden.yml` (run 49821165670), which uploaded the repository's scan by scanner 1.35.0 in connected mode, with five SW-DEP-001 findings on `dependency-audit/package-lock.json` from Spellwarden's lookup. `check.yml` passed (run 49821165654) |
+| Reset | the schedule was turned off for the re-seeding and on again afterwards; `demo reset --dry-run` and one `demo reset`: 131 items put, 0 deleted, 3,447 unchanged; `seed.py check --readme README.md` passed again after the reset |
+| Rescan | `seed.py --from 16.1`. Step 16.1 saw the default-branch scan by 1.35.0 and 3 request scans, none running. Step 17.1 rescanned every skill and server (39 skills, 13 servers) on `2026.12.9`. One scan, of the earlier Infra Pack 0.9.0 row of `iam-least-privilege-review`, ended `error` with `fetch_failed`; rescanned alone, it passed. Step 18.5 added `dependency-audit` at `seed-4`; its scan `failed` with five SW-DEP-001 findings (three high, two medium) and the skill is not quarantined. The other steps to 23 were already done and were skipped |
+| Replay | `demo replay --dry-run`, then `demo replay` at 14:38 UTC (105 records, 15 sessions), then `seed.py --from 24.2 --timeout 3000`: 10 of 8 sessions eligible. Steps 25 and 26 were already done and were skipped, so no eval run was started |
+| Preview | steps 27.1 to 27.7 were already done. Step 27.8 checked the 3 devices again (read whole, nothing outside the fixtures' lists). Step 27.9 `demo sample-rows --yes` wrote nothing (its rows were there). Steps 27.10 to 27.12 were already done |
+| Check | `seed.py check --readme README.md` passed before and after the reset: 25 demo skills, 9 Infra Pack skills, 5 earlier Infra Pack skills, 7 endpoint servers, 2 stdio servers, 6 eval runs, 3 allow entries, 4 registry servers, 105 runtime sessions in 7 slots, and the repository's scan by 1.35.0 carrying SW-DEP-001 as recorded |
+| Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261216T151031Z.json.gz` (3,578 items, 407 objects, 10,064,481 bytes), uploaded as the current pointer; the local file was shredded |
+
+Engine 1.36.0 (17 December 2026): pin moved without re-seeding. A local scan by 1.36.0 matched the README's record; 1.36.0 changes no rule. The hosted service runs 1.36.0 since 17 December 2026.
+
+Engine 1.37.0 (18 December 2026): pin moved without re-seeding. A local scan by 1.37.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.37.0 adds SW-ADV-001, which reports only content a published Spellwarden advisory lists (none is published), and the hook rules now read a hook's arguments; no fixture here gives a different finding. The hosted service runs 1.37.0 since 18 December 2026.
+
+Engine 1.38.0 (18 December 2026): pin moved without re-seeding. A local scan by 1.38.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.38.0 shows a Markdown prose line that only names the agent's fetch tool at low, lowered from medium, and no longer reports `npm install && npm test` as an unpinned install; this repository's SW-SKL-009 and SW-SKL-019 findings stay at medium. The hosted service runs 1.38.0 since 18 December 2026.
+
+Engine 1.39.0 (18 December 2026): pin moved without re-seeding. A local scan by 1.39.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.38.1 withdrew both changes of 1.38.0, and 1.39.0 also has SW-SKL-009 report a scoped npm name given in quotes, of which this repository has none; this repository's SW-SKL-009 and SW-SKL-019 findings stay at medium. The hosted service runs 1.39.0 since 18 December 2026.
+
+Engine 1.40.0 (20 December 2026): pin moved without re-seeding. A local scan by 1.40.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.40.0 says what the probe could not read of a server's answer, masks more credential forms, writes a server at an IPv6 address in one way, and has SW-SKL-009 read more forms of a quoted scoped npm name, of which this repository has none. The hosted service runs 1.40.0 since 20 December 2026.
+
+Engine 1.41.0 (21 December 2026): pin moved without re-seeding. A local scan by 1.41.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.41.0 adds two policy export targets and has SW-SKL-009 read more plain npm spellings, of which this repository has none; this repository's SW-SKL-009 findings stay at medium. The hosted service runs 1.41.0 since 21 December 2026.
+
+Engine 1.42.0 (21 December 2026): pin moved without re-seeding. A local scan by 1.42.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.42.0 adds a dashboard paragraph to the HTML report and changes no rule, so no finding of this repository moved.
+
+Engine 1.43.0 (21 December 2026): pin moved without re-seeding. A local scan by 1.43.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.43.0 adds signed attestations (`scan --format attestation`, `spellwarden verify`, `hash --write`) and changes no rule, so no finding of this repository moved.
+
+Engine 1.43.1 (21 December 2026): pin moved without re-seeding. A local scan by 1.43.1 matched the README's record (`tools/check_repo.py --report`: no problems). 1.43.1 changes only how `spellwarden verify` and `spellwarden hash` treat a directory link a skill digest covers, and no rule, so no finding of this repository moved.
+
+Engine 1.44.0 (22 December 2026): pin moved without re-seeding. A local scan by 1.44.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.44.0 trusts the two keys Spellwarden signs its hosted attestations with and changes no rule, so no finding of this repository moved. The hosted service runs 1.44.0 since 22 December 2026.
+
+Engine 1.45.1 (23 December 2026): pin moved without re-seeding. Local scans by 1.45.0 and 1.45.1 matched the README's record (`tools/check_repo.py --report`: no problems). 1.45.0 adds `scan --save-attestations` and the notice `archive_not_read` and fixes which files a scan of a folder below the top of a repository reads; 1.45.0 and 1.45.1 change no rule, so no finding of this repository moved. The hosted service runs 1.45.1 since 23 December 2026.
+
+Engine 1.46.0 (23 December 2026): pin moved without re-seeding. A local scan by 1.46.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.46.0 adds no rule; SW-MCP-011 also finds phrases whose words are joined, SW-SKL-012 no longer takes the noun "source" for a read in a few fixed phrases, and a scan names submodules and repositories inside a repository. No fixture here has any of them, so no finding of this repository moved. The hosted service runs 1.46.0 since 23 December 2026.
+
+Engine 1.47.0 (25 December 2026): pin moved without re-seeding. A local scan by 1.47.0 matched the README's record (`tools/check_repo.py --report`: no problems). 1.47.0 adds six rules about calls between agents (SW-A2A-020 to SW-A2A-024 and SW-REG-004). Four of them run only with a delegation policy, one only behind the registry gate, and one only for programs that use the Python package. No fixture here has any of these, so no finding of this repository moved. The hosted service runs 1.47.0 since 25 December 2026.
+
+Engine 1.48.0 (25 December 2026): pin moved without re-seeding. A local scan by 1.48.0 gave the same 55 findings as 1.47.0 and matched the README's record (`tools/check_repo.py --report`: no problems). 1.48.0 adds no rule. The hosted service runs 1.48.0 since 25 December 2026.
+
+Engine 1.49.0 (26 December 2026): pin moved without re-seeding. A local scan by 1.49.0 gave the same findings as 1.48.0 and matched the README's record (`tools/check_repo.py --report`: no problems). 1.49.0 adds no rule; SW-SKL-004 follows an encoded payload over several lines, and SW-SKL-001 reports an order to run a command on installation. No fixture here has either. The hosted service runs 1.49.0 since 26 December 2026.

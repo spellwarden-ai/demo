@@ -25,7 +25,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: spellwarden-ai/scan@55c03fb303f5a4248ff318717c900baf4d235c68  # v1.27.0
+      - uses: spellwarden-ai/scan@f2d286f6baa9e270e004b3849b5c81c3aed3f20e  # v2.0.0
         with:
           org: demo
           default-branch: main
