@@ -497,3 +497,5 @@ Scanner 2.0.0 gives one finding this repository did not have: SW-SKL-006 at low 
 | Snapshot | `demo-snapshot-6dc89b734bdb798bbd33-20261230T055717Z.json.gz` (3,877 items, 418 objects, 10,080,749 bytes), uploaded as the current pointer; the local file was shredded |
 
 Engine 2.1.0 (30 December 2026): pin moved without re-seeding. A local scan by 2.1.0 gave the same report as 2.0.0, the version numbers aside, and matched the README's record (`tools/check_repo.py --report`: no problems). 2.1.0 scans long skills faster and changes one rule for agent cards, SW-A2A-014.
+
+Engine 2.2.0 (31 December 2026): pin moved without re-seeding. A local scan by 2.2.0 gave the same report as 2.1.0, the version numbers aside, and matched the README's record (`tools/check_repo.py --report`: no problems). 2.2.0 judges files that a skill uses in folders a listing leaves out; this repository has none.
