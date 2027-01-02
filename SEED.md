@@ -501,3 +501,5 @@ Engine 2.1.0 (30 December 2026): pin moved without re-seeding. A local scan by 2
 Engine 2.2.0 (31 December 2026): pin moved without re-seeding. A local scan by 2.2.0 gave the same report as 2.1.0, the version numbers aside, and matched the README's record (`tools/check_repo.py --report`: no problems). 2.2.0 judges files that a skill uses in folders a listing leaves out; this repository has none.
 
 Engine 2.3.0 (2 January 2027): pin moved without re-seeding. A local scan by 2.3.0 gave the same findings as 2.2.0 and one new notice, `text_not_clean_utf8`, for the 64 bytes that stand in for a program in the fixture image-thumbnailer (their header is no valid one; a real program is not named); it matched the README's record (`tools/check_repo.py --report`: no problems).
+
+Engine 2.4.0 (2 January 2027): pin moved without re-seeding. A local scan by 2.4.0 gave the same findings as 2.3.0; it matched the README's record (`tools/check_repo.py --report`: no problems).
